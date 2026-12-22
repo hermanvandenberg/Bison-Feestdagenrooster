@@ -242,9 +242,52 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
 .bx-sw.bx-sw-ik { width: 14px; height: 14px; background: linear-gradient(135deg, transparent 0 55%, var(--color-fg-muted) 55%); border: 1px solid var(--color-fg-muted); box-sizing: border-box; }
 [data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
 [data-dash-source-state=empty] { color: transparent; }
+.bx-nav { display: flex; gap: var(--cds-gap-xs); flex-wrap: wrap; }
+.bx-nav .bx-btn { font-size: var(--cds-font-size-body); }
+.bx[data-scherm="eerlijk"] > :not(.bx-nav):not(#eerlijk) { display: none !important; }
+.bx:not([data-scherm="eerlijk"]) > #eerlijk { display: none !important; }
+#eerlijk { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
+.ek-jaar { display: flex; align-items: center; gap: var(--cds-gap-sm); flex-wrap: wrap; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--color-bg); padding-block: var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
+.ek-jaar select { font: inherit; font-size: 16px; min-height: 36px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); }
+.ek-jaar .ek-status { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.ek-vier { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cds-gap-sm); }
+@media (min-width: 640px) { .ek-vier { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ek-d { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-sm); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ek-d-l { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.ek-d-p { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-title); line-height: 1.2; }
+.ek-d-w { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.ek-d.is-nieuw { box-shadow: inset 0 0 0 2px var(--color-fg); }
+.ek-res { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; }
+.ek-lijst { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ek-lijst li { display: flex; gap: var(--cds-gap-sm); align-items: baseline; flex-wrap: wrap; line-height: 1.4; }
+.ek-lijst .ek-dt { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 7.5rem; }
+.ek-tag { font-size: 11px; border-radius: 999px; padding: 1px 8px; border: 1px solid var(--color-border-line); color: var(--color-fg-muted); white-space: nowrap; }
+.ek-grid-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ek-grid { border-collapse: separate; border-spacing: 2px; font-variant-numeric: tabular-nums; font-size: 12px; }
+.ek-grid th { font-weight: 400; color: var(--color-fg-muted); font-size: 10px; line-height: 1.15; text-align: center; padding: 2px 0; }
+.ek-grid th.is-feest { color: var(--color-fg); font-weight: 700; }
+.ek-grid th.ek-pl { position: sticky; left: 0; background: var(--color-panel); z-index: 1; font-size: 12px; color: var(--color-fg); padding-right: 4px; white-space: nowrap; text-align: left; }
+.ek-grid td { width: 22px; min-width: 22px; height: 24px; text-align: center; border-radius: 3px; padding: 0; color: var(--color-fg-muted); }
+.ek-grid td.is-w { color: var(--color-fg); font-weight: 600; }
+.ek-grid td.is-plus { box-shadow: inset 0 0 0 2px var(--color-fg); font-weight: 800; }
+.ek-grid td.is-min { text-decoration: line-through; opacity: .55; box-shadow: inset 0 0 0 1px var(--color-fg-muted); }
+.ek-grid td.is-feest { outline: 1px dashed var(--color-fg-muted); outline-offset: -1px; }
+.ek-grid td.ek-tot { width: auto; padding: 0 6px; color: var(--color-fg); white-space: nowrap; }
+.ek-jt tbody tr { cursor: pointer; }
+.ek-jt tbody tr.is-sel td, .ek-jt tbody tr.is-sel th { background: color-mix(in srgb, var(--color-fg) 8%, transparent); }
+.ek-jt td b { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.ek-jt th, .ek-jt td { text-align: center; padding: 6px 4px; }
+.ek-jt th:first-child, .ek-jt td:first-child { text-align: left; }
+.ek-jt td.ek-sep, .ek-jt th.ek-sep { border-left: 1px solid var(--color-border-line); }
+.ek-jt-wrap { max-height: 60vh; overflow: auto; -webkit-overflow-scrolling: touch; }
+.ek-jt thead th { position: sticky; top: 0; background: var(--color-panel); z-index: 1; }
 </style>
 
 <div class="bx">
+  <nav class="bx-nav" role="group" aria-label="Scherm kiezen">
+    <button type="button" class="bx-btn is-on" data-scherm="overzicht" aria-pressed="true">Overzicht</button>
+    <button type="button" class="bx-btn" data-scherm="eerlijk" aria-pressed="false">Eerlijk verdelen</button>
+  </nav>
   <header class="bx-head">
     <h1 class="bx-title" id="titel">Bison feestdagenrooster</h1>
     <p class="bx-lead">Van kerst 2026 tot en met kerst <b data-draw="eind1" data-source="cumulatief" data-field="tot_jaar" class="dash-skeleton">—</b> draait iedere ploeg tussen <b data-draw="min" data-source="spreiding" data-field="min" class="dash-skeleton">—</b> en <b data-draw="max" data-source="spreiding" data-field="max" class="dash-skeleton">—</b> diensten op 24, 25, 26 en 31 december en 1 januari. Bij een perfect gelijke verdeling is dat <b data-draw="gem" data-source="spreiding" data-field="gemiddeld" class="dash-skeleton">—</b> per ploeg.</p>
@@ -382,6 +425,50 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
         <tbody data-draw="bf-tabel"></tbody>
       </table>
     </div>
+  </section>
+
+  <section id="eerlijk" aria-label="Eerlijk verdelen">
+    <header class="bx-head">
+      <h1 class="bx-title">Kerst en oud en nieuw eerlijk verdeeld</h1>
+      <p class="bx-lead">Elk feest heeft 4 diensten: de dag en de nacht van twee dagen. Vier verschillende ploegen draaien er elk één. De ploeg met reserve draait er geen. Wie daardoor een dienst meer of minder heeft, krijgt dat terug in dezelfde 5-weken-cyclus. Zo werkt niemand meer of minder dan in het gewone rooster.</p>
+    </header>
+    <div class="ek-jaar">
+      <button type="button" class="bx-btn" data-ek-stap="-1" aria-label="Vorig jaar">‹</button>
+      <select id="ek-jaar" aria-label="Kies jaar"></select>
+      <button type="button" class="bx-btn" data-ek-stap="1" aria-label="Volgend jaar">›</button>
+      <span class="ek-status" id="ek-status"></span>
+    </div>
+    <div class="bx-grid">
+      <section class="bx-card"><h2 id="ek-kerst-h">Kerst</h2><div class="ek-vier" id="ek-kerst"></div><p class="ek-res" id="ek-kerst-r"></p></section>
+      <section class="bx-card"><h2 id="ek-on-h">Oud en nieuw</h2><div class="ek-vier" id="ek-on"></div><p class="ek-res" id="ek-on-r"></p></section>
+    </div>
+    <section class="bx-card">
+      <h2>Wat verandert er</h2>
+      <p class="bx-note">Alle ruilen ten opzichte van het gewone rooster, op datum.</p>
+      <ul class="ek-lijst" id="ek-ruil"></ul>
+    </section>
+    <section class="bx-card">
+      <h2>Het rooster rond de feestdagen</h2>
+      <p class="bx-note">D dag, N nacht, R reserve, · vrij. Een dikke rand is een dienst die erbij komt. Een doorgestreepte letter is een dienst die vervalt. De feestdagen hebben een stippelrand. Rechts het aantal diensten in deze periode: gewoon rooster en na de ruilen.</p>
+      <div class="ek-grid-wrap" id="ek-grid"></div>
+    </section>
+    <section class="bx-card">
+      <h2>Alle jaren tot en met 2126</h2>
+      <p class="bx-note">Per jaar welke ploeg welke dienst draait. Onderstreept: een andere ploeg dan in het gewone rooster. Tik op een jaar om het te bekijken.</p>
+      <div class="bx-table-wrap" id="ek-totaal"></div>
+      <div class="ek-jt-wrap" id="ek-jaren"></div>
+    </section>
+    <section class="bx-card">
+      <h2>Hoe de puzzel werkt</h2>
+      <ul class="bx-note" style="padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px">
+        <li>Per feest kiest de app de verdeling met zo min mogelijk ruilen. De ploegen die al dag of nacht hadden, houden één van hun twee diensten. Bij een gelijke keuze krijgt de ploeg die tot nu toe minder feestdagdiensten overdag had de dagdienst, zodat dag en nacht over de jaren eerlijk rouleren.</li>
+        <li>Wie een dienst inlevert, werkt elders in dezelfde 5-weken-cyclus een dienst extra, bij voorkeur dezelfde soort (dag of nacht) en aansluitend op zijn andere diensten. Wie een dienst extra kreeg, krijgt daar een dienst vrij. De dienst gaat dus gewoon tussen de twee ploegen heen en weer.</li>
+        <li>Rusttijden: geen dagdienst direct na een nacht, na 3 of meer nachten op rij 46 uur rust, en hoogstens 5 diensten op rij. Als een nieuwe feestdagdienst daarmee botst, schuift de dienst ernaast ook door naar een andere ploeg. Ook dat wordt in de cyclus gecompenseerd.</li>
+        <li>De reserveploeg wordt nooit ingezet, ook niet voor compensatie. Wisselt de reserve tussen de twee feestdagen, dan mag de reserveploeg van de ene dag op de andere dag wel werken.</li>
+        <li>Compensatie valt nooit op 24, 25, 26 of 31 december of 1 januari.</li>
+        <li>Dit gaat uit van het nieuwe rooster (vanaf 2027), zonder verlof of ander ruilen.</li>
+      </ul>
+    </section>
   </section>
 
   <div class="bx-boef-wrap">
@@ -881,6 +968,335 @@ dash.calc('boef', {
       dash.draw('matrix');
     });
   });
+})();
+</script>
+
+<script>
+// Eerlijk verdelen: elk feest 4 diensten voor 4 verschillende ploegen, compensatie binnen de 5-weken-cyclus
+const KP = (() => {
+  const PATROON = {
+    1: 'VE--NNN--DD---DDNN---NN--DDD--RESER',
+    2: '--DD---DDNN---NN--DDD--RESERVE--NNN',
+    3: 'NN--DDD--RESERVE--NNN--DD---DDNN---',
+    4: '--RESERVE--NNN--DD---DDNN---NN--DDD',
+    5: 'DDNN---NN--DDD--RESERVE--NNN--DD---',
+  };
+  const P = [1, 2, 3, 4, 5];
+  const MAXRUN = 5;
+  const dagNr = (y, m, d) => Math.round(Date.UTC(y, m - 1, d) / 864e5);
+  const REF = dagNr(2027, 1, 1);
+  const idx = (n) => (((n - REF + 4) % 35) + 35) % 35;
+  const basis = (p, n) => { const c = PATROON[p][idx(n)]; return c === 'D' || c === 'N' ? c : c === '-' ? '-' : 'R'; };
+  const werkt = (c) => c === 'D' || c === 'N';
+  const kleiner = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i]; return false; };
+
+  // rooster = basisrooster met wijzigingen erbovenop
+  const rooster = (van) => {
+    const w = new Map(van ? van.w : []);
+    const k = (p, n) => p * 1e6 + n;
+    const get = (p, n) => (w.has(k(p, n)) ? w.get(k(p, n)) : basis(p, n));
+    const set = (p, n, c) => { if (c === basis(p, n)) w.delete(k(p, n)); else w.set(k(p, n), c); };
+    return { w, get, set };
+  };
+  // rustregels: geen dagdienst direct na een nacht; na 3 of meer nachten op rij 46 uur rust,
+  // dus ook de dag daarna geen dagdienst; hoogstens MAXRUN diensten op rij
+  const fouten = (r, p, van, tot) => {
+    const f = [];
+    for (let n = van; n <= tot; n++) {
+      if (r.get(p, n) !== 'N' || r.get(p, n + 1) === 'N') continue;
+      if (r.get(p, n + 1) === 'D') f.push(n + 1);
+      let k = 0; while (r.get(p, n - k) === 'N') k++;
+      if (k >= 3 && r.get(p, n + 2) === 'D') f.push(n + 2);
+    }
+    for (let n = van; n <= tot; n++) if (run(r, p, n) > MAXRUN) { f.push(n); break; }
+    return f;
+  };
+  const run = (r, p, n) => { if (!werkt(r.get(p, n))) return 0; let a = 1; for (let k = 1; werkt(r.get(p, n - k)); k++) a++; for (let k = 1; werkt(r.get(p, n + k)); k++) a++; return a; };
+  const los = (r, p, n) => werkt(r.get(p, n)) && !werkt(r.get(p, n - 1)) && !werkt(r.get(p, n + 1));
+  const delta = (r) => {
+    const d = {}; P.forEach((p) => { d[p] = { D: 0, N: 0 }; });
+    r.w.forEach((c, key) => { const p = Math.floor(key / 1e6), n = key % 1e6, b = basis(p, n); if (werkt(b)) d[p][b]--; if (werkt(c)) d[p][c]++; });
+    return d;
+  };
+  // geef dienst t op dag n van ploeg van aan ploeg naar, als de rust dat toelaat
+  const probeer = (r, van, naar, n, t) => {
+    if (r.get(van, n) !== t || r.get(naar, n) !== '-') return false;
+    r.set(van, n, '-'); r.set(naar, n, t);
+    if (fouten(r, naar, n - 3, n + 3).length) { r.set(naar, n, '-'); r.set(van, n, t); return false; }
+    return true;
+  };
+
+  const perms = [];
+  P.forEach((a) => P.forEach((b) => P.forEach((c) => P.forEach((d) => { if (new Set([a, b, c, d]).size === 4) perms.push([a, b, c, d]); }))));
+
+  // verdeel de 4 diensten van twee feestdagen over 4 verschillende ploegen, zonder de reserve
+  const verdeel = (r0, dA, feest, saldo) => {
+    const dB = dA + 1;
+    const DIENST = [[dA, 'D'], [dA, 'N'], [dB, 'D'], [dB, 'N']];
+    const was = DIENST.map(([n, t]) => P.find((p) => r0.get(p, n) === t));
+    let best = null;
+    perms.forEach((pm) => {
+      if (pm.some((p, i) => r0.get(p, DIENST[i][0]) === 'R')) return;
+      const r = rooster(r0);
+      [dA, dB].forEach((n) => P.forEach((p) => { if (werkt(r.get(p, n))) r.set(p, n, '-'); }));
+      pm.forEach((p, i) => r.set(p, DIENST[i][0], DIENST[i][1]));
+      // botst een nieuwe dienst met een dienst vlak ervoor of erna: die dienst gaat naar een andere ploeg
+      const reparaties = [];
+      for (let ronde = 0; ronde < 3; ronde++) {
+        const p = P.find((q) => fouten(r, q, dA - 4, dB + 3).length);
+        if (!p) break;
+        const n = fouten(r, p, dA - 4, dB + 3)[0];
+        if (feest.has(n)) return;
+        const t = r.get(p, n);
+        const naar = P.find((q) => q !== p && probeer(r, p, q, n, t));
+        if (!naar) return;
+        reparaties.push({ van: p, naar, n, t });
+      }
+      if (P.some((q) => fouten(r, q, dA - 4, dB + 3).length)) return;
+      const wissels = pm.filter((p, i) => p !== was[i]).length + reparaties.length;
+      let losse = 0; P.forEach((p) => [dA, dB].forEach((n) => { if (los(r, p, n)) losse++; }));
+      let bal = 0; pm.forEach((p, i) => { const s = saldo[p]; bal += DIENST[i][1] === 'D' ? s.D - s.N : s.N - s.D; });
+      const score = [wissels, losse, bal];
+      if (!best || kleiner(score, best.score)) best = { pm, r, score, reparaties };
+    });
+    if (!best) return null;
+    best.pm.forEach((p, i) => { saldo[p][DIENST[i][1]]++; });
+    return { ...best, was, DIENST };
+  };
+
+  // wie te veel heeft gekregen geeft elders in dezelfde 5-weken-cyclus een dienst terug aan wie te weinig heeft
+  const compenseer = (r, blok, feest, anker) => {
+    const comp = [];
+    for (let veilig = 0; veilig < 8; veilig++) {
+      const d = delta(r), net = (p) => d[p].D + d[p].N;
+      const plus = P.filter((p) => net(p) > 0), min = P.filter((p) => net(p) < 0);
+      if (!plus.length || !min.length) break;
+      let kand = null;
+      const zoek = (van, tot, ruim) => plus.forEach((pp) => min.forEach((mp) => ['D', 'N'].forEach((t) => {
+        if (d[pp][t] <= 0) return;
+        for (let n = van; n <= tot; n++) {
+          if (feest.has(n) || !probeer(r, pp, mp, n, t)) continue;
+          const sc = [d[mp][t] < 0 ? 0 : 1, run(r, mp, n) > 4 ? 1 : 0, los(r, mp, n) ? 1 : 0, Math.abs(n - anker)];
+          r.set(mp, n, '-'); r.set(pp, n, t);
+          if (!kand || kleiner(sc, kand.sc)) kand = { van: pp, naar: mp, t, n, sc, ruim };
+        }
+      })));
+      zoek(blok, blok + 34, false);
+      if (!kand) zoek(anker - 35, anker + 35, true);
+      if (!kand) break;
+      probeer(r, kand.van, kand.naar, kand.n, kand.t);
+      comp.push(kand);
+    }
+    const d = delta(r);
+    return { comp, ok: P.every((p) => d[p].D + d[p].N === 0) };
+  };
+
+  const MOMENT = [
+    { key: 'kerst', naam: 'Kerst', dag: (j) => dagNr(j, 12, 25) },
+    { key: 'on', naam: 'Oud en nieuw', dag: (j) => dagNr(j, 12, 31) },
+  ];
+  const alle = (van, tot) => {
+    const saldo = {}; MOMENT.forEach((m) => { saldo[m.key] = {}; P.forEach((p) => { saldo[m.key][p] = { D: 0, N: 0 }; }); });
+    const uit = [];
+    for (let j = van; j <= tot; j++) {
+      const feest = new Set([dagNr(j, 12, 24), dagNr(j, 12, 25), dagNr(j, 12, 26), dagNr(j, 12, 31), dagNr(j + 1, 1, 1)]);
+      let r = rooster();
+      const jaar = { jaar: j, momenten: [] };
+      MOMENT.forEach((m) => {
+        const dA = m.dag(j);
+        const v = verdeel(r, dA, feest, saldo[m.key]);
+        if (!v) { jaar.momenten.push({ ...m, dA, ok: false }); return; }
+        r = v.r;
+        const blok = dA - idx(dA);
+        const c = compenseer(r, blok, feest, dA);
+        jaar.momenten.push({ key: m.key, naam: m.naam, dA, blok, ok: c.ok, pm: v.pm, was: v.was, reparaties: v.reparaties, comp: c.comp });
+      });
+      jaar.r = r;
+      uit.push(jaar);
+    }
+    return uit;
+  };
+  return { alle, basis, dagNr, idx, PATROON, werkt };
+})();
+(() => {
+  const VAN = 2026, TOT = 2126;
+  let jaren = null;
+  const reken = () => { if (!jaren) jaren = KP.alle(VAN, TOT); return jaren; };
+  const P = [1, 2, 3, 4, 5];
+  const MAAND = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+  const WDG = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'];
+  const dt = (n) => new Date(n * 864e5);
+  const kort = (n) => { const d = dt(n); return d.getUTCDate() + ' ' + MAAND[d.getUTCMonth()]; };
+  const lang = (n) => { const d = dt(n); return WDG[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MAAND[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
+  const SOORT = { D: 'dagdienst', N: 'nachtdienst' };
+  const KL = () => ({ D: dash.colors[0], N: dash.colors[1] });
+  const tint = (c, p) => `color-mix(in srgb, ${c} ${p}%, transparent)`;
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const nu = new Date();
+  let jaar = Math.max(VAN, Math.min(TOT, nu.getMonth() === 0 && nu.getDate() <= 1 ? nu.getFullYear() - 1 : nu.getFullYear()));
+
+  // alle verschillen met het gewone rooster, per dag en soort: wie levert in, wie neemt over
+  const ruilen = (y) => {
+    const per = new Map();
+    y.r.w.forEach((c, key) => {
+      const p = Math.floor(key / 1e6), n = key % 1e6, b = KP.basis(p, n);
+      const g = per.get(n) || per.set(n, { n, van: {}, naar: {} }).get(n);
+      if (KP.werkt(b)) g.van[b] = p;
+      if (KP.werkt(c)) g.naar[c] = p;
+    });
+    const uit = [];
+    Array.from(per.values()).sort((a, b) => a.n - b.n).forEach((g) => ['D', 'N'].forEach((t) => { if (g.van[t] && g.naar[t]) uit.push({ n: g.n, t, van: g.van[t], naar: g.naar[t] }); }));
+    return uit;
+  };
+  const feestSet = (j) => new Set([KP.dagNr(j, 12, 24), KP.dagNr(j, 12, 25), KP.dagNr(j, 12, 26), KP.dagNr(j, 12, 31), KP.dagNr(j + 1, 1, 1)]);
+
+  const tekenFeest = (y, m) => {
+    const box = document.getElementById('ek-' + m.key); if (!box) return;
+    box.replaceChildren();
+    document.getElementById('ek-' + m.key + '-h').textContent = m.naam + ' ' + y.jaar + (m.key === 'on' ? '–' + (y.jaar + 1) : '');
+    const res = document.getElementById('ek-' + m.key + '-r');
+    if (!m.pm) { box.append(el('p', 'bx-note', 'Geen verdeling gevonden die aan de rustregels voldoet.')); res.textContent = ''; return; }
+    [[m.dA, 'D'], [m.dA, 'N'], [m.dA + 1, 'D'], [m.dA + 1, 'N']].forEach(([n, t], i) => {
+      const p = m.pm[i], was = m.was[i];
+      const d = el('div', 'ek-d' + (p !== was ? ' is-nieuw' : ''));
+      d.style.background = tint(KL()[t], 14);
+      d.append(el('span', 'ek-d-l', kort(n) + ' ' + (t === 'D' ? 'dag' : 'nacht')), el('span', 'ek-d-p', 'Ploeg ' + p), el('span', 'ek-d-w', p !== was ? 'was ploeg ' + was : 'zoals in het rooster'));
+      box.append(d);
+    });
+    const r1 = P.find((p) => KP.basis(p, m.dA) === 'R'), r2 = P.find((p) => KP.basis(p, m.dA + 1) === 'R');
+    res.textContent = r1 === r2 ? `Reserve: ploeg ${r1}, die draait geen van de vier diensten.` : `Reserve: ploeg ${r1} op ${kort(m.dA)} en ploeg ${r2} op ${kort(m.dA + 1)}.`;
+  };
+
+  const tekenRuil = (y) => {
+    const ul = document.getElementById('ek-ruil'); if (!ul) return;
+    ul.replaceChildren();
+    const feest = feestSet(y.jaar);
+    const rep = new Set(); y.momenten.forEach((m) => (m.reparaties || []).forEach((r) => rep.add(r.n)));
+    const lijst = ruilen(y);
+    if (!lijst.length) { ul.append(el('li', 'bx-note', 'Geen ruilen nodig: het gewone rooster verdeelt dit jaar de diensten al over vier ploegen.')); return; }
+    lijst.forEach((r) => {
+      const li = el('li');
+      li.append(el('span', 'ek-dt', lang(r.n)), el('span', null, `Ploeg ${r.naar} neemt de ${SOORT[r.t]} over van ploeg ${r.van}.`));
+      li.append(el('span', 'ek-tag', feest.has(r.n) ? 'feestdag' : rep.has(r.n) ? 'rusttijd' : 'terug in de cyclus'));
+      ul.append(li);
+    });
+  };
+
+  const tekenGrid = (y) => {
+    const box = document.getElementById('ek-grid'); if (!box) return;
+    box.replaceChildren();
+    const lijst = ruilen(y);
+    let a = KP.dagNr(y.jaar, 12, 21), b = KP.dagNr(y.jaar + 1, 1, 4);
+    lijst.forEach((r) => { a = Math.min(a, r.n - 2); b = Math.max(b, r.n + 2); });
+    const feest = feestSet(y.jaar);
+    const tbl = el('table', 'ek-grid');
+    const hr = tbl.createTHead().insertRow();
+    hr.append(el('th', 'ek-pl', ''));
+    for (let n = a; n <= b; n++) {
+      const d = dt(n); const th = el('th', feest.has(n) ? 'is-feest' : null);
+      th.append(document.createTextNode(String(d.getUTCDate())), el('br'), document.createTextNode(d.getUTCDate() === 1 || n === a ? MAAND[d.getUTCMonth()] : WDG[d.getUTCDay()]));
+      th.title = lang(n); hr.append(th);
+    }
+    hr.append(el('th', null, 'diensten'));
+    const body = tbl.createTBody();
+    P.forEach((p) => {
+      const tr = body.insertRow();
+      tr.append(el('th', 'ek-pl', 'Ploeg ' + p));
+      let oud = 0, nieuw = 0;
+      for (let n = a; n <= b; n++) {
+        const bc = KP.basis(p, n), c = y.r.get(p, n);
+        if (KP.werkt(bc)) oud++; if (KP.werkt(c)) nieuw++;
+        const td = el('td');
+        const cls = [];
+        if (feest.has(n)) cls.push('is-feest');
+        if (KP.werkt(c)) { td.textContent = c; cls.push('is-w'); td.style.background = tint(KL()[c], 30); if (c !== bc) cls.push('is-plus'); }
+        else if (KP.werkt(bc)) { td.textContent = bc; cls.push('is-min'); }
+        else td.textContent = c === 'R' ? 'R' : '·';
+        td.className = cls.join(' ');
+        td.title = `Ploeg ${p}, ${lang(n)}: ${c === 'D' ? 'dag' : c === 'N' ? 'nacht' : c === 'R' ? 'reserve' : 'vrij'}${c !== bc ? ' (was ' + (bc === 'D' ? 'dag' : bc === 'N' ? 'nacht' : 'vrij') + ')' : ''}`;
+        tr.append(td);
+      }
+      const tt = el('td', 'ek-tot', oud === nieuw ? String(nieuw) : oud + ' → ' + nieuw);
+      tr.append(tt);
+    });
+    box.append(tbl);
+  };
+
+  const tekenTotaal = () => {
+    const box = document.getElementById('ek-totaal'); if (!box || box.childElementCount) return;
+    const t = {}; P.forEach((p) => { t[p] = { kD: 0, kN: 0, oD: 0, oN: 0, res: 0, gk: 0, go: 0 }; });
+    reken().forEach((y) => y.momenten.forEach((m) => {
+      if (!m.pm) return;
+      m.pm.forEach((p, i) => { t[p][(m.key === 'kerst' ? 'k' : 'o') + (i % 2 ? 'N' : 'D')]++; });
+      P.forEach((p) => { [m.dA, m.dA + 1].forEach((n) => { if (KP.werkt(KP.basis(p, n))) t[p][m.key === 'kerst' ? 'gk' : 'go']++; }); });
+    }));
+    const tbl = el('table', 'bx-table');
+    const hr = tbl.createTHead().insertRow();
+    ['Ploeg', 'Kerst dag', 'Kerst nacht', 'O&N dag', 'O&N nacht', 'Totaal', 'Gewoon rooster'].forEach((h) => hr.append(el('th', null, h)));
+    const body = tbl.createTBody();
+    P.forEach((p) => {
+      const r = t[p], tr = body.insertRow();
+      [p, r.kD, r.kN, r.oD, r.oN, r.kD + r.kN + r.oD + r.oN, r.gk + r.go].forEach((v, i) => { const td = el('td', i === 5 ? 'bx-strong' : null, String(v)); tr.append(td); });
+    });
+    box.append(tbl, el('p', 'bx-note', `Diensten op 25 en 26 december en 31 december en 1 januari, ${VAN} tot en met ${TOT}. "Gewoon rooster": hoeveel dat er zonder ruilen zouden zijn.`));
+  };
+
+  const tekenJaren = () => {
+    const box = document.getElementById('ek-jaren'); if (!box) return;
+    if (!box.childElementCount) {
+      const tbl = el('table', 'bx-table ek-jt');
+      const h1 = tbl.createTHead().insertRow();
+      h1.append(el('th', null, 'Jaar'));
+      ['25 dag', '25 nacht', '26 dag', '26 nacht'].forEach((h, i) => h1.append(el('th', i === 0 ? 'ek-sep' : null, h)));
+      ['31 dag', '31 nacht', '1 jan dag', '1 jan nacht'].forEach((h, i) => h1.append(el('th', i === 0 ? 'ek-sep' : null, h)));
+      h1.append(el('th', 'ek-sep', 'ruilen'));
+      const body = tbl.createTBody();
+      reken().forEach((y) => {
+        const tr = body.insertRow(); tr.dataset.jaar = String(y.jaar);
+        tr.append(el('td', null, String(y.jaar)));
+        y.momenten.forEach((m) => [0, 1, 2, 3].forEach((i) => {
+          const td = el('td', i === 0 ? 'ek-sep' : null);
+          if (!m.pm) td.textContent = '?';
+          else if (m.pm[i] !== m.was[i]) td.append(el('b', null, String(m.pm[i])));
+          else td.textContent = String(m.pm[i]);
+          td.style.color = KL()[i % 2 ? 'N' : 'D'];
+          tr.append(td);
+        }));
+        tr.append(el('td', 'ek-sep', String(ruilen(y).length)));
+        tr.addEventListener('click', () => { zet(y.jaar); document.getElementById('eerlijk').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      });
+      box.append(tbl);
+    }
+    box.querySelectorAll('tr[data-jaar]').forEach((tr) => tr.classList.toggle('is-sel', Number(tr.dataset.jaar) === jaar));
+  };
+
+  const teken = () => {
+    const y = reken().find((x) => x.jaar === jaar); if (!y) return;
+    const sel = document.getElementById('ek-jaar'); if (sel) sel.value = String(jaar);
+    const st = document.getElementById('ek-status');
+    if (st) {
+      const ok = y.momenten.every((m) => m.ok), ruim = y.momenten.some((m) => (m.comp || []).some((c) => c.ruim));
+      st.textContent = !ok ? 'Niet alles is gecompenseerd' : ruim ? 'Opgelost, deels buiten de eigen cyclus' : 'Opgelost binnen de 5-weken-cyclus';
+    }
+    y.momenten.forEach((m) => tekenFeest(y, m));
+    tekenRuil(y); tekenGrid(y); tekenTotaal(); tekenJaren();
+  };
+  const zet = (j) => { jaar = Math.max(VAN, Math.min(TOT, Number(j))); teken(); };
+
+  // scherm kiezen; onthouden in de adresbalk (#eerlijk)
+  const bx = document.querySelector('.bx');
+  const scherm = (s) => {
+    if (!bx) return;
+    bx.setAttribute('data-scherm', s);
+    document.querySelectorAll('.bx-nav [data-scherm]').forEach((b) => { const on = b.getAttribute('data-scherm') === s; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    if (s === 'eerlijk') teken();
+    try { if (s === 'eerlijk') history.replaceState(null, '', '#eerlijk'); else if (location.hash === '#eerlijk') history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* geen adresbalk */ }
+  };
+  document.querySelectorAll('.bx-nav [data-scherm]').forEach((b) => b.addEventListener('click', () => { scherm(b.getAttribute('data-scherm')); window.scrollTo(0, 0); }));
+  const sel = document.getElementById('ek-jaar');
+  if (sel) { for (let j = VAN; j <= TOT; j++) sel.append(el('option', null, String(j))); sel.addEventListener('change', () => zet(sel.value)); }
+  document.querySelectorAll('[data-ek-stap]').forEach((b) => b.addEventListener('click', () => zet(jaar + Number(b.getAttribute('data-ek-stap')))));
+  scherm(location.hash === '#eerlijk' ? 'eerlijk' : 'overzicht');
 })();
 </script>
 

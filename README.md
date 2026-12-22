@@ -37,6 +37,10 @@ Het rooster is een cyclus van 35 dagen (5 weken). Elke ploeg heeft per cyclus ee
 
 Aanname: de cyclus loopt elk jaar ongewijzigd door, zonder ruilen of verlof.
 
+## Eerlijk verdelen
+
+Het scherm **Eerlijk verdelen** (knop bovenaan, of `#eerlijk` achter de link) verdeelt per jaar de 4 diensten van kerst (25 en 26 december, dag en nacht) en van oud en nieuw (31 december en 1 januari, dag en nacht) over 4 verschillende ploegen. De ploeg met reserve draait er geen. Wie daardoor een dienst meer of minder heeft, ruilt dat terug met de andere ploeg in dezelfde 5-weken-cyclus, bij voorkeur met dezelfde soort dienst. Zo werkt niemand meer of minder dan in het gewone rooster. Rustregels: geen dagdienst direct na een nacht, 46 uur rust na 3 of meer nachten, hoogstens 5 diensten op rij. Alles wordt in de browser uitgerekend voor 2026 tot en met 2126.
+
 ## Oud rooster
 
 Het dashboard zet het oude rooster (van voor 2027) naast het nieuwe, voor alle 5 ploegen: bij de totalen, de jaren zonder feestdagdienst, de grafiek, de tabel en in "Wie werkt wanneer" (knoppen Nieuw, Oud en Beide; bij Beide staat het oude rooster in een omgevouwen hoekje rechtsonder in elke tegel). De cyclus van het oude rooster is `NNVVVNNVVDDDVVVVNNNVVDDVVVDDRRRRRRR` (D dag, N nacht, V vrij, R reserve). Ploeg 4 had op 4, 5 en 6 februari 2026 DDD, dus woensdag 4 februari 2026 is voor ploeg 4 dag 10. Elke volgende ploeg loopt een week achter: na de reserveweek van ploeg 1 heeft ploeg 2 reserve, dan ploeg 3, enzovoort. Zo heeft elke dag precies één dagploeg, één nachtploeg en één reserveploeg, en begint elke reserveweek op maandag. Cyclus en startdatum zijn aan te passen onder "Rooster en startdatum aanpassen" en worden in je eigen browser onthouden.
