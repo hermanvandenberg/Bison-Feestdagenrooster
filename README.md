@@ -39,7 +39,7 @@ Aanname: de cyclus loopt elk jaar ongewijzigd door, zonder ruilen of verlof.
 
 ## Eerlijk verdelen
 
-Het scherm **Eerlijk verdelen** (knop bovenaan, of `#eerlijk` achter de link) verdeelt per jaar de 4 diensten van kerst (25 en 26 december, dag en nacht) en van oud en nieuw (31 december en 1 januari, dag en nacht) over 4 verschillende ploegen. De ploeg met reserve draait er geen. Wie daardoor een dienst meer of minder heeft, ruilt dat terug met de andere ploeg in dezelfde 5-weken-cyclus, bij voorkeur met dezelfde soort dienst. Zo werkt niemand meer of minder dan in het gewone rooster. Rustregels: geen dagdienst direct na een nacht, 46 uur rust na 3 of meer nachten, hoogstens 5 diensten op rij. Alles wordt in de browser uitgerekend voor 2026 tot en met 2126.
+Twee aparte tabbladen, los van elkaar: **Eerlijk: nieuw rooster** (`#eerlijk`) en **Eerlijk: oud rooster** (`#eerlijk-oud`, met de cyclus en startdatum van het oude rooster uit het overzicht). Elk tabblad verdeelt per jaar de 4 diensten van kerst (25 en 26 december, dag en nacht) en van oud en nieuw (31 december en 1 januari, dag en nacht) over 4 verschillende ploegen. De ploeg met reserve draait er geen. Wie daardoor een dienst meer of minder heeft, ruilt dat terug met de andere ploeg in dezelfde 5-weken-cyclus, bij voorkeur met dezelfde soort dienst. Lukt dat niet rechtstreeks, dan via een derde ploeg. Elke 5-weken-cyclus met een wijziging komt per ploeg op nul uit. Zo werkt niemand meer of minder dan in het gewone rooster. Rustregels: geen dagdienst direct na een nacht, 46 uur rust na 3 of meer nachten, hoogstens 5 diensten op rij. Alles wordt in de browser uitgerekend voor 2026 tot en met 2126.
 
 ## Oud rooster
 

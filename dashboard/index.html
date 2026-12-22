@@ -108,8 +108,8 @@
 [data-dash-source-state=empty] { color: transparent; }
 .bx-nav { display: flex; gap: var(--cds-gap-xs); flex-wrap: wrap; }
 .bx-nav .bx-btn { font-size: var(--cds-font-size-body); }
-.bx[data-scherm="eerlijk"] > :not(.bx-nav):not(#eerlijk) { display: none !important; }
-.bx:not([data-scherm="eerlijk"]) > #eerlijk { display: none !important; }
+.bx[data-scherm^="eerlijk"] > :not(.bx-nav):not(#eerlijk) { display: none !important; }
+.bx:not([data-scherm^="eerlijk"]) > #eerlijk { display: none !important; }
 #eerlijk { display: flex; flex-direction: column; gap: var(--cds-gap-lg); }
 .ek-jaar { display: flex; align-items: center; gap: var(--cds-gap-sm); flex-wrap: wrap; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--color-bg); padding-block: var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
 .ek-jaar select { font: inherit; font-size: 16px; min-height: 36px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); }
@@ -150,7 +150,8 @@
 <div class="bx">
   <nav class="bx-nav" role="group" aria-label="Scherm kiezen">
     <button type="button" class="bx-btn is-on" data-scherm="overzicht" aria-pressed="true">Overzicht</button>
-    <button type="button" class="bx-btn" data-scherm="eerlijk" aria-pressed="false">Eerlijk verdelen</button>
+    <button type="button" class="bx-btn" data-scherm="eerlijk" aria-pressed="false">Eerlijk: nieuw rooster</button>
+    <button type="button" class="bx-btn" data-scherm="eerlijk-oud" aria-pressed="false">Eerlijk: oud rooster</button>
   </nav>
   <header class="bx-head">
     <h1 class="bx-title" id="titel">Bison feestdagenrooster</h1>
@@ -293,8 +294,10 @@
 
   <section id="eerlijk" aria-label="Eerlijk verdelen">
     <header class="bx-head">
-      <h1 class="bx-title">Kerst en oud en nieuw eerlijk verdeeld</h1>
+      <h1 class="bx-title" id="ek-titel">Eerlijk verdeeld: nieuw rooster</h1>
       <p class="bx-lead">Elk feest heeft 4 diensten: de dag en de nacht van twee dagen. Vier verschillende ploegen draaien er elk één. De ploeg met reserve draait er geen. Wie daardoor een dienst meer of minder heeft, krijgt dat terug in dezelfde 5-weken-cyclus. Zo werkt niemand meer of minder dan in het gewone rooster.</p>
+      <p class="bx-lead bx-lead-sm" data-ek-rooster="nieuw">Dit tabblad gebruikt het nieuwe rooster (vanaf 2027).</p>
+      <p class="bx-lead bx-lead-sm" data-ek-rooster="oud" hidden>Dit tabblad gebruikt het oude rooster (van voor 2027), alsof dat was doorgelopen. De cyclus en startdatum komen uit "Rooster en startdatum aanpassen" op het overzicht.</p>
     </header>
     <div class="ek-jaar">
       <button type="button" class="bx-btn" data-ek-stap="-1" aria-label="Vorig jaar">‹</button>
@@ -330,7 +333,9 @@
         <li>Rusttijden: geen dagdienst direct na een nacht, na 3 of meer nachten op rij 46 uur rust, en hoogstens 5 diensten op rij. Als een nieuwe feestdagdienst daarmee botst, schuift de dienst ernaast ook door naar een andere ploeg. Ook dat wordt in de cyclus gecompenseerd.</li>
         <li>De reserveploeg wordt nooit ingezet, ook niet voor compensatie. Wisselt de reserve tussen de twee feestdagen, dan mag de reserveploeg van de ene dag op de andere dag wel werken.</li>
         <li>Compensatie valt nooit op 24, 25, 26 of 31 december of 1 januari.</li>
-        <li>Dit gaat uit van het nieuwe rooster (vanaf 2027), zonder verlof of ander ruilen.</li>
+        <li>Lukt een ruil niet rechtstreeks tussen de twee ploegen, dan gaat de dienst via een derde ploeg: die neemt een dienst over en geeft in dezelfde cyclus een andere dienst af.</li>
+        <li>Elke 5-weken-cyclus met een wijziging komt per ploeg op nul uit.</li>
+        <li>Geen verlof of ander ruilen meegerekend.</li>
       </ul>
     </section>
   </section>
@@ -837,7 +842,9 @@ dash.calc('boef', {
 
 <script>
 // Eerlijk verdelen: elk feest 4 diensten voor 4 verschillende ploegen, compensatie binnen de 5-weken-cyclus
-const KP = (() => {
+const dagNr = (y, m, d) => Math.round(Date.UTC(y, m - 1, d) / 864e5);
+// nieuw rooster (vanaf 2027): patroon per ploeg uit bisonrooster 2027.xls
+const NIEUW = (() => {
   const PATROON = {
     1: 'VE--NNN--DD---DDNN---NN--DDD--RESER',
     2: '--DD---DDNN---NN--DDD--RESERVE--NNN',
@@ -845,12 +852,26 @@ const KP = (() => {
     4: '--RESERVE--NNN--DD---DDNN---NN--DDD',
     5: 'DDNN---NN--DDD--RESERVE--NNN--DD---',
   };
-  const P = [1, 2, 3, 4, 5];
-  const MAXRUN = 5;
-  const dagNr = (y, m, d) => Math.round(Date.UTC(y, m - 1, d) / 864e5);
   const REF = dagNr(2027, 1, 1);
   const idx = (n) => (((n - REF + 4) % 35) + 35) % 35;
-  const basis = (p, n) => { const c = PATROON[p][idx(n)]; return c === 'D' || c === 'N' ? c : c === '-' ? '-' : 'R'; };
+  return {
+    basis: (p, n) => { const c = PATROON[p][idx(n)]; return c === 'D' || c === 'N' ? c : c === '-' ? '-' : 'R'; },
+    blok: (n) => n - idx(n),
+  };
+})();
+// oud rooster (van voor 2027): een cyclus; elke volgende ploeg loopt een week achter
+const OUD = (o) => {
+  const L = o.cyclus.length, anker = dagNr(...o.anker.split('-').map(Number));
+  const i = (p, n) => (((n - anker - 7 * (p - Number(o.ploeg)) + o.pos - 1) % L) + L) % L;
+  return {
+    basis: (p, n) => { const c = o.cyclus[i(p, n)]; return c === 'D' || c === 'N' || c === 'R' ? c : '-'; },
+    blok: (n) => n - i(1, n),
+  };
+};
+// de puzzel voor een rooster: basis(ploeg, dag) geeft D, N, R of -; blok(dag) de eerste dag van de 5-weken-cyclus
+const maakKP = ({ basis, blok: blokVan }) => {
+  const P = [1, 2, 3, 4, 5];
+  const MAXRUN = 5;
   const werkt = (c) => c === 'D' || c === 'N';
   const kleiner = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i]; return false; };
 
@@ -877,9 +898,9 @@ const KP = (() => {
   };
   const run = (r, p, n) => { if (!werkt(r.get(p, n))) return 0; let a = 1; for (let k = 1; werkt(r.get(p, n - k)); k++) a++; for (let k = 1; werkt(r.get(p, n + k)); k++) a++; return a; };
   const los = (r, p, n) => werkt(r.get(p, n)) && !werkt(r.get(p, n - 1)) && !werkt(r.get(p, n + 1));
-  const delta = (r) => {
+  const delta = (r, van, tot) => {
     const d = {}; P.forEach((p) => { d[p] = { D: 0, N: 0 }; });
-    r.w.forEach((c, key) => { const p = Math.floor(key / 1e6), n = key % 1e6, b = basis(p, n); if (werkt(b)) d[p][b]--; if (werkt(c)) d[p][c]++; });
+    r.w.forEach((c, key) => { const p = Math.floor(key / 1e6), n = key % 1e6, b = basis(p, n); if (n < van || n > tot) return; if (werkt(b)) d[p][b]--; if (werkt(c)) d[p][c]++; });
     return d;
   };
   // geef dienst t op dag n van ploeg van aan ploeg naar, als de rust dat toelaat
@@ -928,30 +949,45 @@ const KP = (() => {
     return { ...best, was, DIENST };
   };
 
-  // wie te veel heeft gekregen geeft elders in dezelfde 5-weken-cyclus een dienst terug aan wie te weinig heeft
-  const compenseer = (r, blok, feest, anker) => {
+  // wie te veel heeft gekregen geeft in dezelfde 5-weken-cyclus een dienst terug aan wie te weinig heeft;
+  // elke cyclus die een wijziging bevat, moet per ploeg op nul uitkomen
+  const compenseer = (r, blok, feest, ankers) => {
     const comp = [];
+    const afstand = (n) => Math.min(...ankers.map((a) => Math.abs(n - a)));
     for (let veilig = 0; veilig < 8; veilig++) {
-      const d = delta(r), net = (p) => d[p].D + d[p].N;
+      const d = delta(r, blok, blok + 34), net = (p) => d[p].D + d[p].N;
       const plus = P.filter((p) => net(p) > 0), min = P.filter((p) => net(p) < 0);
       if (!plus.length || !min.length) break;
       let kand = null;
-      const zoek = (van, tot, ruim) => plus.forEach((pp) => min.forEach((mp) => ['D', 'N'].forEach((t) => {
+      plus.forEach((pp) => min.forEach((mp) => ['D', 'N'].forEach((t) => {
         if (d[pp][t] <= 0) return;
-        for (let n = van; n <= tot; n++) {
+        for (let n = blok; n <= blok + 34; n++) {
           if (feest.has(n) || !probeer(r, pp, mp, n, t)) continue;
-          const sc = [d[mp][t] < 0 ? 0 : 1, run(r, mp, n) > 4 ? 1 : 0, los(r, mp, n) ? 1 : 0, Math.abs(n - anker)];
+          const sc = [d[mp][t] < 0 ? 0 : 1, run(r, mp, n) > 4 ? 1 : 0, los(r, mp, n) ? 1 : 0, afstand(n)];
           r.set(mp, n, '-'); r.set(pp, n, t);
-          if (!kand || kleiner(sc, kand.sc)) kand = { van: pp, naar: mp, t, n, sc, ruim };
+          if (!kand || kleiner(sc, kand.sc)) kand = { van: pp, naar: mp, t, n, sc };
         }
       })));
-      zoek(blok, blok + 34, false);
-      if (!kand) zoek(anker - 35, anker + 35, true);
-      if (!kand) break;
-      probeer(r, kand.van, kand.naar, kand.n, kand.t);
-      comp.push(kand);
+      if (kand) { probeer(r, kand.van, kand.naar, kand.n, kand.t); comp.push(kand); continue; }
+      // lukt het niet rechtstreeks, dan via een derde ploeg: die neemt een dienst over en geeft er een af
+      let ketting = null;
+      plus.forEach((pp) => min.forEach((mp) => P.forEach((x) => {
+        if (x === pp || x === mp) return;
+        ['D', 'N'].forEach((t1) => { if (d[pp][t1] <= 0) return; for (let n1 = blok; n1 <= blok + 34; n1++) {
+          if (feest.has(n1) || !probeer(r, pp, x, n1, t1)) continue;
+          ['D', 'N'].forEach((t2) => { for (let n2 = blok; n2 <= blok + 34; n2++) {
+            if (n2 === n1 || feest.has(n2) || !probeer(r, x, mp, n2, t2)) continue;
+            const sc = [(t1 === t2 ? 0 : 1) + (d[mp][t2] < 0 ? 0 : 1), (run(r, x, n1) > 4 ? 1 : 0) + (run(r, mp, n2) > 4 ? 1 : 0), (los(r, x, n1) ? 1 : 0) + (los(r, mp, n2) ? 1 : 0), afstand(n1) + afstand(n2)];
+            r.set(mp, n2, '-'); r.set(x, n2, t2);
+            if (!ketting || kleiner(sc, ketting.sc)) ketting = { sc, a: { van: pp, naar: x, t: t1, n: n1 }, b: { van: x, naar: mp, t: t2, n: n2 } };
+          } });
+          r.set(x, n1, '-'); r.set(pp, n1, t1);
+        } });
+      })));
+      if (!ketting) break;
+      [ketting.a, ketting.b].forEach((k) => { probeer(r, k.van, k.naar, k.n, k.t); comp.push({ ...k, sc: ketting.sc }); });
     }
-    const d = delta(r);
+    const d = delta(r, blok, blok + 34);
     return { comp, ok: P.every((p) => d[p].D + d[p].N === 0) };
   };
 
@@ -969,23 +1005,45 @@ const KP = (() => {
       MOMENT.forEach((m) => {
         const dA = m.dag(j);
         const v = verdeel(r, dA, feest, saldo[m.key]);
-        if (!v) { jaar.momenten.push({ ...m, dA, ok: false }); return; }
+        if (!v) { jaar.momenten.push({ key: m.key, naam: m.naam, dA, ok: false }); return; }
         r = v.r;
-        const blok = dA - idx(dA);
-        const c = compenseer(r, blok, feest, dA);
-        jaar.momenten.push({ key: m.key, naam: m.naam, dA, blok, ok: c.ok, pm: v.pm, was: v.was, reparaties: v.reparaties, comp: c.comp });
+        jaar.momenten.push({ key: m.key, naam: m.naam, dA, ok: true, pm: v.pm, was: v.was, reparaties: v.reparaties });
       });
+      // compensatie per 5-weken-cyclus waarin iets is veranderd
+      const blokken = new Set(); r.w.forEach((c, key) => blokken.add(blokVan(key % 1e6)));
+      jaar.comp = []; jaar.ok = jaar.momenten.every((m) => m.ok);
+      Array.from(blokken).sort((x, y) => x - y).forEach((b) => {
+        const c = compenseer(r, b, feest, MOMENT.map((m) => m.dag(j)));
+        jaar.comp.push(...c.comp); if (!c.ok) jaar.ok = false;
+      });
+      jaar.blokken = Array.from(blokken);
       jaar.r = r;
       uit.push(jaar);
     }
     return uit;
   };
-  return { alle, basis, dagNr, idx, PATROON, werkt };
-})();
+  return { alle, basis, dagNr, werkt };
+};
 (() => {
   const VAN = 2026, TOT = 2126;
-  let jaren = null;
-  const reken = () => { if (!jaren) jaren = KP.alle(VAN, TOT); return jaren; };
+  // twee roosters, volledig los van elkaar: elk een eigen tabblad
+  const OUD_STD = { cyclus: 'NNVVVNNVVDDDVVVVNNNVVDDVVVDDRRRRRRR', anker: '2026-02-04', pos: 10, ploeg: '4' };
+  const leesOud = () => {
+    let o = { ...OUD_STD };
+    try { const x = JSON.parse(localStorage.getItem('bx-oud-rooster') || 'null'); if (x && typeof x === 'object') o = { ...OUD_STD, ...x }; } catch (e) { /* geen opslag */ }
+    const ok = /^[DNVR]{35}$/.test(o.cyclus) && /^\d{4}-\d{2}-\d{2}$/.test(o.anker) && o.pos >= 1 && o.pos <= 35 && /^[1-5]$/.test(String(o.ploeg));
+    return ok ? o : { ...OUD_STD };
+  };
+  let rooster = 'nieuw';
+  const cache = new Map();
+  const huidig = () => {
+    const key = rooster === 'oud' ? 'oud|' + JSON.stringify(leesOud()) : 'nieuw';
+    if (!cache.has(key)) { const K = maakKP(rooster === 'oud' ? OUD(leesOud()) : NIEUW); cache.set(key, { K, jaren: K.alle(VAN, TOT), key }); }
+    return cache.get(key);
+  };
+  const reken = () => huidig().jaren;
+  const KP = { basis: (p, n) => huidig().K.basis(p, n), werkt: (c) => c === 'D' || c === 'N', dagNr };
+  let getekend = '';
   const P = [1, 2, 3, 4, 5];
   const MAAND = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
   const WDG = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'];
@@ -1087,7 +1145,8 @@ const KP = (() => {
   };
 
   const tekenTotaal = () => {
-    const box = document.getElementById('ek-totaal'); if (!box || box.childElementCount) return;
+    const box = document.getElementById('ek-totaal'); if (!box) return;
+    box.replaceChildren();
     const t = {}; P.forEach((p) => { t[p] = { kD: 0, kN: 0, oD: 0, oN: 0, res: 0, gk: 0, go: 0 }; });
     reken().forEach((y) => y.momenten.forEach((m) => {
       if (!m.pm) return;
@@ -1107,7 +1166,8 @@ const KP = (() => {
 
   const tekenJaren = () => {
     const box = document.getElementById('ek-jaren'); if (!box) return;
-    if (!box.childElementCount) {
+    if (getekend !== huidig().key) {
+      box.replaceChildren();
       const tbl = el('table', 'bx-table ek-jt');
       const h1 = tbl.createTHead().insertRow();
       h1.append(el('th', null, 'Jaar'));
@@ -1131,6 +1191,7 @@ const KP = (() => {
       });
       box.append(tbl);
     }
+    getekend = huidig().key;
     box.querySelectorAll('tr[data-jaar]').forEach((tr) => tr.classList.toggle('is-sel', Number(tr.dataset.jaar) === jaar));
   };
 
@@ -1139,11 +1200,12 @@ const KP = (() => {
     const sel = document.getElementById('ek-jaar'); if (sel) sel.value = String(jaar);
     const st = document.getElementById('ek-status');
     if (st) {
-      const ok = y.momenten.every((m) => m.ok), ruim = y.momenten.some((m) => (m.comp || []).some((c) => c.ruim));
-      st.textContent = !ok ? 'Niet alles is gecompenseerd' : ruim ? 'Opgelost, deels buiten de eigen cyclus' : 'Opgelost binnen de 5-weken-cyclus';
+      st.textContent = y.ok ? 'Opgelost binnen de 5-weken-cyclus' : 'Niet alles is gecompenseerd';
     }
     y.momenten.forEach((m) => tekenFeest(y, m));
-    tekenRuil(y); tekenGrid(y); tekenTotaal(); tekenJaren();
+    tekenRuil(y); tekenGrid(y);
+    if (getekend !== huidig().key) tekenTotaal();
+    tekenJaren();
   };
   const zet = (j) => { jaar = Math.max(VAN, Math.min(TOT, Number(j))); teken(); };
 
@@ -1152,14 +1214,20 @@ const KP = (() => {
   const scherm = (s) => {
     if (!bx) return;
     bx.setAttribute('data-scherm', s);
+    if (s !== 'overzicht') {
+      rooster = s === 'eerlijk-oud' ? 'oud' : 'nieuw';
+      const oud = rooster === 'oud';
+      const t = document.getElementById('ek-titel'); if (t) t.textContent = oud ? 'Eerlijk verdeeld: oud rooster' : 'Eerlijk verdeeld: nieuw rooster';
+      document.querySelectorAll('[data-ek-rooster]').forEach((e) => { e.hidden = e.getAttribute('data-ek-rooster') !== rooster; });
+    }
     document.querySelectorAll('.bx-nav [data-scherm]').forEach((b) => { const on = b.getAttribute('data-scherm') === s; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    if (s === 'eerlijk') teken();
-    try { if (s === 'eerlijk') history.replaceState(null, '', '#eerlijk'); else if (location.hash === '#eerlijk') history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* geen adresbalk */ }
+    if (s !== 'overzicht') teken();
+    try { history.replaceState(null, '', s === 'overzicht' ? location.pathname + location.search : '#' + s); } catch (e) { /* geen adresbalk */ }
   };
   document.querySelectorAll('.bx-nav [data-scherm]').forEach((b) => b.addEventListener('click', () => { scherm(b.getAttribute('data-scherm')); window.scrollTo(0, 0); }));
   const sel = document.getElementById('ek-jaar');
   if (sel) { for (let j = VAN; j <= TOT; j++) sel.append(el('option', null, String(j))); sel.addEventListener('change', () => zet(sel.value)); }
   document.querySelectorAll('[data-ek-stap]').forEach((b) => b.addEventListener('click', () => zet(jaar + Number(b.getAttribute('data-ek-stap')))));
-  scherm(location.hash === '#eerlijk' ? 'eerlijk' : 'overzicht');
+  scherm(['#eerlijk', '#eerlijk-oud'].includes(location.hash) ? location.hash.slice(1) : 'overzicht');
 })();
 </script>
